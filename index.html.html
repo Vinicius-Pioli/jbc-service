@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JBC SERVICE | Contabilidade Completa — Mais de 15 Anos de Experiência</title>
+  <meta name="description" content="JBC SERVICE: Mais de 15 anos de experiência em contabilidade completa. Da abertura de empresas às demandas fiscais e tributárias mais complexas, a partir de R$ 150." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Títulos) e Inter (Textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: '#18181B',
+            navyDark: '#1A0B0D',
+            bordeaux: '#291014',
+            tealAccent: '#C81E1E',
+            tealDark: '#991B1B',
+            redVivid: '#DC2626',
+            tealSoft: '#FEF2F2',
+            silver: '#A1A1AA',
+            iceBg: '#FDF8F8',
+            borderSubtle: '#F3DCDC',
+            whatsapp: '#25D366',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #18181B;
+      background-color: #FDF8F8;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Transição suave entre abas */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: tabFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Indicador visual da aba ativa no Header */
+    .nav-tab {
+      position: relative;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #DC2626, #991B1B);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-tab.is-active {
+      color: #C81E1E;
+      font-weight: 600;
+    }
+    .nav-tab.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Camadas de Paralaxe */
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Acordeão FAQ suave */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-tealSoft selection:text-tealAccent">
+
+  <!-- ==================== 1. HEADER FIXO COM ABAS ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderSubtle shadow-[0_1px_8px_rgba(26,11,13,0.06)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Oficial JBC SERVICE (abre aba Início) -->
+        <button type="button" data-tab-target="inicio" class="flex items-center gap-3 group focus:outline-none text-left" aria-label="JBC SERVICE - Ir para Início">
+          <div class="relative flex items-center justify-center shrink-0 bg-white rounded-lg">
+            <img
+              src="image_212566.png"
+              alt="JBC SERVICE"
+              class="jbc-brand-img h-10 w-auto object-contain rounded-md"
+              onerror="window.handleJbcImgError && window.handleJbcImgError(this)"
+            />
+            <!-- Fallback vetorial SVG fiel caso o preview bloqueie arquivo local -->
+            <div class="jbc-brand-fallback hidden flex items-center justify-center">
+              <svg class="h-10 w-auto" viewBox="0 0 110 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <text x="6" y="29" fill="#1F1214" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24" letter-spacing="1">JBC</text>
+                <path d="M62 28 L76 14 L84 20 L100 6" stroke="#C81E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M92 6 L100 6 L100 14" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="8" y="43" fill="#5C474A" font-family="Inter, sans-serif" font-weight="600" font-size="10" letter-spacing="3.5">SERVICE</text>
+              </svg>
+            </div>
+          </div>
+          <div class="hidden sm:flex flex-col leading-none">
+            <span class="font-display font-extrabold text-base tracking-tight text-navy">JBC SERVICE</span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-tealAccent mt-0.5">Contabilidade</span>
+          </div>
+        </button>
+
+        <!-- Abas de Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-7" role="tablist" aria-label="Seções do site">
+          <button type="button" role="tab" data-tab-target="inicio" class="nav-tab is-active text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">Início</button>
+          <button type="button" role="tab" data-tab-target="servicos" class="nav-tab text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">Serviços</button>
+          <button type="button" role="tab" data-tab-target="planos" class="nav-tab text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">Planos</button>
+          <button type="button" role="tab" data-tab-target="depoimentos" class="nav-tab text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">Depoimentos</button>
+          <button type="button" role="tab" data-tab-target="faq" class="nav-tab text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">FAQ</button>
+          <button type="button" role="tab" data-tab-target="contato" class="nav-tab text-sm font-medium text-bodyText hover:text-tealAccent transition-colors py-1">Contato</button>
+        </nav>
+
+        <!-- Botão CTA + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <button type="button" data-tab-target="contato" data-focus-form="true" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl shadow-sm shadow-red-900/20 cursor-pointer whitespace-nowrap transition-all duration-200">
+            Solicitar Orçamento
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-iceBg transition-colors focus:outline-none" aria-label="Abrir menu" aria-expanded="false">
+            <i id="icon-menu" data-lucide="menu" class="w-6 h-6"></i>
+            <i id="icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-borderSubtle px-4 pt-3 pb-6 shadow-xl">
+      <nav class="flex flex-col space-y-1">
+        <button type="button" data-tab-target="inicio" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">Início</button>
+        <button type="button" data-tab-target="servicos" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">Serviços</button>
+        <button type="button" data-tab-target="planos" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">Planos</button>
+        <button type="button" data-tab-target="depoimentos" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">Depoimentos</button>
+        <button type="button" data-tab-target="faq" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">FAQ</button>
+        <button type="button" data-tab-target="contato" class="mobile-tab-btn text-left px-4 py-3 rounded-xl text-base font-medium text-navy hover:bg-iceBg hover:text-tealAccent transition-colors">Contato</button>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-borderSubtle flex flex-col gap-2.5">
+        <button type="button" data-tab-target="contato" data-focus-form="true" class="mobile-tab-btn w-full text-center px-5 py-3 text-sm font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl cursor-pointer transition-colors">
+          Solicitar Orçamento
+        </button>
+        <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JBC%20SERVICE%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20contabilidade." target="_blank" rel="noopener noreferrer" class="w-full text-center px-5 py-3 text-sm font-semibold text-navy bg-iceBg border border-borderSubtle hover:border-tealAccent rounded-xl transition-colors">
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ÁREA PRINCIPAL (ABAS SPA) ==================== -->
+  <main class="flex-1 pt-20">
+
+    <!-- ==================== ABA 1: INÍCIO (COM PARALAXE DA LOGO) ==================== -->
+    <section id="tab-inicio" class="tab-panel active" role="tabpanel">
+      <!-- Hero Banner com Paralaxe da Logo JBC SERVICE -->
+      <div id="hero-parallax-container" class="relative bg-gradient-to-br from-navyDark via-bordeaux to-[#3A1217] text-white overflow-hidden min-h-[calc(100vh-5rem)] flex items-center">
+        <!-- Gradiente de profundidade -->
+        <div class="pointer-events-none z-0 absolute inset-0 bg-[radial-gradient(circle_at_78%_28%,rgba(220,38,38,0.24),transparent_55%),radial-gradient(circle_at_12%_82%,rgba(200,30,30,0.14),transparent_50%)]"></div>
+
+        <!-- Camada Paralaxe 1: Marca d'água gigante da Logo (fundo) -->
+        <div class="parallax-layer pointer-events-none z-0 absolute -right-10 lg:right-10 top-1/2 -translate-y-1/2 opacity-[0.10] select-none" data-speed-x="28" data-speed-y="22" data-scroll-speed="0.22">
+          <img
+            src="image_212566.png"
+            alt=""
+            class="jbc-brand-img jbc-parallax-img w-[340px] sm:w-[480px] lg:w-[600px] h-auto object-contain brightness-0 invert"
+            onerror="window.handleJbcImgError && window.handleJbcImgError(this)"
+          />
+        </div>
+
+        <!-- Camada Paralaxe 2: Detalhe geométrico sutil flutuante -->
+        <div class="parallax-layer pointer-events-none z-0 absolute left-10 top-20 w-44 h-44 rounded-full border border-red-300/15" data-speed-x="-18" data-speed-y="-15" data-scroll-speed="0.12"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Copy Principal -->
+            <div class="lg:col-span-7 relative z-10">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-redVivid/50 text-xs sm:text-sm font-semibold text-red-100 mb-6 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-redVivid"></span>
+                Mais de 15 anos de experiência no mercado
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+                Contabilidade completa para sua empresa crescer com <span class="text-[#FCA5A5]">segurança</span>.
+              </h1>
+
+              <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-2xl mb-9">
+                Da abertura do seu CNPJ às demandas tributárias e fiscais mais complexas. Soluções sob medida <span class="font-semibold text-white">a partir de R$ 150</span>.
+              </p>
+
+              <!-- Botões CTA -->
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 mb-10">
+                <button id="hero-orcamento-btn" type="button" data-tab-target="contato" data-focus-form="true" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl shadow-lg shadow-red-900/40 cursor-pointer whitespace-nowrap transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-300">
+                  Solicitar Orçamento
+                  <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                </button>
+                <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JBC%20SERVICE%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20contabilidade." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-base font-semibold text-navyDark bg-white hover:bg-iceBg rounded-xl cursor-pointer whitespace-nowrap transition-all duration-200">
+                  <svg class="w-5 h-5 text-whatsapp shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/>
+                  </svg>
+                  Chamar no WhatsApp
+                </a>
+              </div>
+
+              <!-- Destaques Rápidos de Autoridade -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-7 border-t border-white/15">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-tealAccent/25 text-[#FCA5A5] flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-sm font-medium text-zinc-200">+15 anos de mercado</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-tealAccent/25 text-[#FCA5A5] flex items-center justify-center shrink-0">
+                    <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-sm font-medium text-zinc-200">Planos a partir de R$ 150</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-tealAccent/25 text-[#FCA5A5] flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-sm font-medium text-zinc-200">Atendimento Consultivo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Card Flutuante com a Logo Oficial em Paralaxe -->
+            <div class="lg:col-span-5">
+              <div class="parallax-layer bg-white text-navyDark rounded-2xl p-7 sm:p-8 shadow-2xl border border-borderSubtle" data-speed-x="-12" data-speed-y="-10" data-scroll-speed="0.06">
+                <div class="flex items-center justify-between pb-5 mb-6 border-b border-borderSubtle">
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 rounded-xl bg-iceBg border border-borderSubtle flex items-center justify-center">
+                      <img
+                        src="image_212566.png"
+                        alt="JBC SERVICE"
+                        class="jbc-brand-img h-16 w-auto object-contain rounded-md"
+                        onerror="window.handleJbcImgError && window.handleJbcImgError(this)"
+                      />
+                      <div class="jbc-brand-fallback hidden">
+                        <svg class="h-12 w-auto" viewBox="0 0 110 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <text x="6" y="29" fill="#1F1214" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24">JBC</text>
+                          <path d="M62 28 L76 14 L84 20 L100 6" stroke="#C81E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                          <text x="8" y="43" fill="#5C474A" font-family="Inter, sans-serif" font-weight="600" font-size="10" letter-spacing="3.5">SERVICE</text>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tealSoft text-tealAccent text-xs font-semibold border border-borderSubtle">
+                    <span class="w-1.5 h-1.5 rounded-full bg-redVivid"></span>
+                    Ativo
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5 mb-6">
+                  <div class="bg-iceBg rounded-xl p-4 border border-borderSubtle">
+                    <p class="font-display text-2xl font-extrabold text-navy">+15</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Anos de mercado</p>
+                  </div>
+                  <div class="bg-iceBg rounded-xl p-4 border border-borderSubtle">
+                    <p class="font-display text-2xl font-extrabold text-tealAccent">R$ 150</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Planos a partir de</p>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm text-slate-600 mb-6">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-tealAccent shrink-0"></i>
+                    <span>Abertura rápida de MEI, ME, EPP e LTDA</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-tealAccent shrink-0"></i>
+                    <span>Simples Nacional, Lucro Presumido e Lucro Real</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-tealAccent shrink-0"></i>
+                    <span>Regularização fiscal e casos complexos</span>
+                  </div>
+                </div>
+
+                <!-- Atalhos rápidos para as demais abas -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-tab-target="servicos" class="py-3 px-4 rounded-xl bg-navy hover:bg-navyDark text-white text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
+                    Serviços
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-tab-target="planos" class="py-3 px-4 rounded-xl bg-tealSoft hover:bg-tealAccent text-tealDark hover:text-white text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
+                    Ver Planos
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: SERVIÇOS ==================== -->
+    <section id="tab-servicos" class="tab-panel" role="tabpanel">
+      <!-- Faixa Parallax Sutil com a Logo -->
+      <div class="relative bg-gradient-to-r from-navyDark via-navy to-[#3D1D16] text-white py-14 overflow-hidden">
+        <div class="parallax-layer pointer-events-none z-0 absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.09]" data-speed-x="20" data-speed-y="12" data-scroll-speed="0.15">
+          <img src="image_212566.png" alt="" class="jbc-brand-img jbc-parallax-img w-60 h-auto brightness-0 invert" onerror="window.handleJbcImgError && window.handleJbcImgError(this)" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#FCA5A5]">Nossos Serviços</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Soluções contábeis para cada fase do seu negócio
+          </h2>
+          <p class="text-zinc-300 mt-3 max-w-2xl text-base">
+            Atuamos de ponta a ponta: desde a abertura descomplicada da sua empresa até planejamentos tributários, auditorias e regularizações de alta complexidade.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Serviço 1 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="building-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Abertura e Legalização de Empresas</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Processo ágil e sem burocracia para MEI, ME, EPP, LTDA e outros regimes. Orientamos na escolha do melhor CNAE e enquadramento desde o primeiro dia.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Abrir empresa" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Serviço 2 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Contabilidade Mensal Completa</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Escrituração contábil rigorosa, balancetes, DRE, controle patrimonial e entrega pontual de todas as obrigações acessórias junto aos órgãos fiscais.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Trocar de contador" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Serviço 3 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="trending-down" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Planejamento Tributário</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Análise estratégica para redução legal da carga tributária no Simples Nacional, Lucro Presumido e Lucro Real, preservando o caixa da sua empresa.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Consultoria / Caso complexo" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Serviço 4 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Departamento Pessoal e Folha</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Gestão completa de folha de pagamento, admissões, férias, rescisões, encargos trabalhistas e envio integral ao eSocial sem dores de cabeça.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Trocar de contador" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Serviço 5 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="scale" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Regularização e Casos Complexos</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Lucro Real, reestruturação societária, regularização de pendências fiscais, parcelamentos especiais, defesa técnica e auditorias para demandas desafiadoras.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Consultoria / Caso complexo" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Serviço 6 -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 hover:border-tealAccent/60 hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center mb-5 group-hover:bg-tealAccent group-hover:text-white transition-colors">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-navy mb-2.5">Consultoria Financeira e Fiscal</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Suporte próximo e estratégico com leitura clara dos números do seu negócio para decisões mais seguras e crescimento sustentável.
+              </p>
+            </div>
+            <button type="button" data-quote-service="Consultoria / Caso complexo" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-iceBg hover:bg-tealAccent text-navy hover:text-white border border-borderSubtle hover:border-tealAccent text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              Solicitar orçamento
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: PLANOS ==================== -->
+    <section id="tab-planos" class="tab-panel" role="tabpanel">
+      <!-- Faixa Parallax Sutil com a Logo -->
+      <div class="relative bg-gradient-to-r from-navyDark via-navy to-[#3D1D16] text-white py-14 overflow-hidden">
+        <div class="parallax-layer pointer-events-none z-0 absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.09]" data-speed-x="20" data-speed-y="12" data-scroll-speed="0.15">
+          <img src="image_212566.png" alt="" class="jbc-brand-img jbc-parallax-img w-60 h-auto brightness-0 invert" onerror="window.handleJbcImgError && window.handleJbcImgError(this)" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#FCA5A5]">Planos e Investimento</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Planos transparentes que acompanham o seu momento
+          </h2>
+          <p class="text-zinc-300 mt-3 max-w-2xl text-base">
+            Comece com serviços a partir de <strong class="text-white">R$ 150/mês</strong> e evolua com tranquilidade conforme a sua operação cresce.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <!-- Plano 1: Essencial -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <h3 class="font-display text-xl font-bold text-navy">Essencial</h3>
+              <p class="text-sm text-slate-500 mt-1.5">Para MEIs, profissionais liberais e pequenas operações.</p>
+
+              <div class="mt-6 pb-6 border-b border-borderSubtle">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-500">A partir de</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-display text-4xl font-extrabold text-navy">R$ 150</span>
+                  <span class="text-sm text-slate-500">/mês</span>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Cumprimento das obrigações essenciais</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Emissão e envio mensal de guias de impostos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Orientação para emissão de notas fiscais</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Suporte direto e ágil via WhatsApp</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Essencial%20(a%20partir%20de%20R%24%20150%2Fm%C3%AAs)%20da%20JBC%20SERVICE." target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-navy bg-iceBg border border-borderSubtle hover:bg-navy hover:text-white hover:border-navy rounded-xl transition-colors duration-200">
+              Escolher Plano Essencial
+            </a>
+          </div>
+
+          <!-- Plano 2: Empresarial (Mais Procurado) -->
+          <div class="bg-navyDark text-white border-2 border-tealAccent rounded-2xl p-8 flex flex-col justify-between shadow-xl relative">
+            <div class="absolute -top-3.5 right-6">
+              <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-tealAccent text-white shadow-sm">
+                Mais Procurado
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Empresarial</h3>
+              <p class="text-sm text-orange-100/75 mt-1.5">Para empresas em crescimento no Simples Nacional e Lucro Presumido.</p>
+
+              <div class="mt-6 pb-6 border-b border-white/15">
+                <span class="text-xs font-medium uppercase tracking-wider text-orange-100/75">Investimento</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-display text-4xl font-extrabold text-white">Sob consulta</span>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3.5 text-sm text-zinc-200">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-[#FCA5A5] shrink-0 mt-0.5"></i>
+                  <span>Contabilidade mensal completa (DRE e Balancetes)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-[#FCA5A5] shrink-0 mt-0.5"></i>
+                  <span>Folha de pagamento, pró-labore e eSocial</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-[#FCA5A5] shrink-0 mt-0.5"></i>
+                  <span>Acompanhamento consultivo e revisão tributária</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-[#FCA5A5] shrink-0 mt-0.5"></i>
+                  <span>Atendimento prioritário com especialistas</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20Plano%20Empresarial%20da%20JBC%20SERVICE." target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl shadow-sm transition-colors duration-200">
+              Solicitar Proposta Empresarial
+            </a>
+          </div>
+
+          <!-- Plano 3: Personalizado / Complexo -->
+          <div class="bg-white border border-borderSubtle rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <h3 class="font-display text-xl font-bold text-navy">Personalizado / Complexo</h3>
+              <p class="text-sm text-slate-500 mt-1.5">Para Lucro Real, holdings, reestruturações e demandas complexas.</p>
+
+              <div class="mt-6 pb-6 border-b border-borderSubtle">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Investimento</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-display text-4xl font-extrabold text-navy">Sob consulta</span>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Gestão completa para Lucro Real e grupos econômicos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Planejamento tributário avançado e elisão fiscal</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Holdings, reestruturações societárias e auditorias</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-5 h-5 text-tealAccent shrink-0 mt-0.5"></i>
+                  <span>Regularização de passivos e casos complexos</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Preciso%20de%20um%20atendimento%20para%20o%20Plano%20Personalizado%20%2F%20Complexo%20da%20JBC%20SERVICE." target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-navy bg-iceBg border border-borderSubtle hover:bg-navy hover:text-white hover:border-navy rounded-xl transition-colors duration-200">
+              Falar com Especialista
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: DEPOIMENTOS ==================== -->
+    <section id="tab-depoimentos" class="tab-panel" role="tabpanel">
+      <!-- Faixa Parallax Sutil com a Logo -->
+      <div class="relative bg-gradient-to-r from-navyDark via-navy to-[#3D1D16] text-white py-14 overflow-hidden">
+        <div class="parallax-layer pointer-events-none z-0 absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.09]" data-speed-x="20" data-speed-y="12" data-scroll-speed="0.15">
+          <img src="image_212566.png" alt="" class="jbc-brand-img jbc-parallax-img w-60 h-auto brightness-0 invert" onerror="window.handleJbcImgError && window.handleJbcImgError(this)" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#FCA5A5]">Prova Social</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Quem confia na JBC SERVICE recomenda
+          </h2>
+          <p class="text-zinc-300 mt-3 max-w-2xl text-base">
+            Mais de 15 anos construindo relacionamentos duradouros baseados em confiança, precisão e resultados reais.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Indicadores de Autoridade -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+          <div class="bg-white border border-borderSubtle rounded-2xl p-6 text-center shadow-sm">
+            <p class="font-display text-3xl font-extrabold text-navy">+15 anos</p>
+            <p class="text-sm text-slate-500 mt-1">De atuação sólida no mercado</p>
+          </div>
+          <div class="bg-white border border-borderSubtle rounded-2xl p-6 text-center shadow-sm">
+            <p class="font-display text-3xl font-extrabold text-tealAccent">Atendimento ágil e humano</p>
+            <p class="text-sm text-slate-500 mt-1">Suporte próximo e transparente</p>
+          </div>
+          <div class="bg-white border border-borderSubtle rounded-2xl p-6 text-center shadow-sm">
+            <p class="font-display text-3xl font-extrabold text-navy">Soluções de ponta a ponta</p>
+            <p class="text-sm text-slate-500 mt-1">Da abertura de MEI ao Lucro Real</p>
+          </div>
+        </div>
+
+        <!-- 3 Cards de Depoimentos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-1 text-tealAccent mb-4" aria-label="5 de 5 estrelas">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                "Abri minha empresa com a JBC SERVICE e fiquei impressionado com a rapidez e clareza. Tudo foi resolvido sem burocracia e com um valor mensal muito justo."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderSubtle">
+              <p class="font-display font-bold text-navy text-sm">Ricardo Almeida</p>
+              <p class="text-xs text-slate-500">Consultoria de TI • São Paulo</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-1 text-tealAccent mb-4" aria-label="5 de 5 estrelas">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                "Estávamos com pendências fiscais antigas e uma estrutura tributária desajustada. A equipe da JBC SERVICE regularizou tudo e ainda reduziu nossos impostos dentro da lei."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderSubtle">
+              <p class="font-display font-bold text-navy text-sm">Fernanda Costa</p>
+              <p class="text-xs text-slate-500">Comércio e Distribuição • Grande SP</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-1 text-tealAccent mb-4" aria-label="5 de 5 estrelas">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                "O diferencial é a confiança. Sempre que temos uma dúvida sobre folha de pagamento ou faturamento, somos atendidos rapidamente pelo WhatsApp por quem realmente entende."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderSubtle">
+              <p class="font-display font-bold text-navy text-sm">Marcos Vinícius</p>
+              <p class="text-xs text-slate-500">Clínica de Saúde • Barueri</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 5: FAQ ==================== -->
+    <section id="tab-faq" class="tab-panel" role="tabpanel">
+      <!-- Faixa Parallax Sutil com a Logo -->
+      <div class="relative bg-gradient-to-r from-navyDark via-navy to-[#3D1D16] text-white py-14 overflow-hidden">
+        <div class="parallax-layer pointer-events-none z-0 absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.09]" data-speed-x="20" data-speed-y="12" data-scroll-speed="0.15">
+          <img src="image_212566.png" alt="" class="jbc-brand-img jbc-parallax-img w-60 h-auto brightness-0 invert" onerror="window.handleJbcImgError && window.handleJbcImgError(this)" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#FCA5A5]">Dúvidas Frequentes</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Perguntas Frequentes
+          </h2>
+          <p class="text-zinc-300 mt-3 max-w-2xl text-base">
+            Respostas claras sobre nossos planos, abertura de empresa, migração de contabilidade e atendimento.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="space-y-3.5" id="faq-list">
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">Como funciona o plano a partir de R$ 150?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  O plano a partir de R$ 150/mês é voltado para MEIs, profissionais liberais e pequenas empresas em fase inicial. Ele cobre as obrigações essenciais, emissão de guias mensais e suporte consultivo direto pelo WhatsApp, garantindo que seu CNPJ fique sempre regular sem pesar no orçamento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">Vocês fazem todo o processo de abertura de empresa?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  Sim! Cuidamos de todas as etapas: análise do melhor regime tributário, definição dos CNAEs, elaboração do contrato social, registro na Junta Comercial, emissão do CNPJ, inscrições municipais/estaduais e liberação para emissão de notas fiscais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">A JBC SERVICE atende empresas com demandas fiscais complexas ou no Lucro Real?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  Com certeza. Com mais de 15 anos de experiência, nossa equipe está preparada para atender operações complexas no Lucro Real, Lucro Presumido, reestruturações societárias, holdings, auditorias e regularização de pendências fiscais junto à Receita Federal.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">Posso migrar minha contabilidade atual para a JBC SERVICE?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  Sim, a migração é simples, segura e sem interrupções na sua rotina. Nós conduzimos toda a transição documental junto ao seu contador anterior e fazemos um diagnóstico inicial para identificar oportunidades de melhoria e economia tributária.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">Como funciona o atendimento e o envio de documentos?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  Nosso processo é prático e ágil. Você envia notas fiscais, extratos e comprovantes rapidamente por e-mail (jailson@jbcservice.co.br) ou WhatsApp (11) 9231-3129, com retorno rápido da nossa equipe.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item border border-borderSubtle rounded-xl bg-white overflow-hidden shadow-xs" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base">O atendimento pode ser feito tanto online quanto presencial?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-tealAccent shrink-0"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                  Sim! Oferecemos atendimento 100% digital para agilizar sua rotina onde você estiver, e também reuniões presenciais ou por videochamada mediante agendamento de segunda a sexta, das 08h às 18h.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 6: CONTATO ==================== -->
+    <section id="tab-contato" class="tab-panel" role="tabpanel">
+      <!-- Faixa Parallax Sutil com a Logo -->
+      <div class="relative bg-gradient-to-r from-navyDark via-navy to-[#3D1D16] text-white py-14 overflow-hidden">
+        <div class="parallax-layer pointer-events-none z-0 absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.09]" data-speed-x="20" data-speed-y="12" data-scroll-speed="0.15">
+          <img src="image_212566.png" alt="" class="jbc-brand-img jbc-parallax-img w-60 h-auto brightness-0 invert" onerror="window.handleJbcImgError && window.handleJbcImgError(this)" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#FCA5A5]">Fale Conosco</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">
+            Pronto para simplificar a contabilidade da sua empresa?
+          </h2>
+          <p class="text-zinc-300 mt-3 max-w-2xl text-base">
+            Escolha o canal que preferir — WhatsApp, E-mail ou nosso formulário — e receba uma proposta sob medida.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Coluna Esquerda: Canais Diretos -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Card WhatsApp -->
+            <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JBC%20SERVICE%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20contabilidade." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 p-5 bg-white border border-borderSubtle rounded-2xl hover:border-whatsapp hover:shadow-md transition-all group">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-whatsapp/10 text-whatsapp flex items-center justify-center shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-slate-500">WhatsApp Direto</p>
+                  <p class="font-display font-bold text-navy text-base">(11) 9231-3129</p>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-silver group-hover:text-whatsapp transition-colors"></i>
+            </a>
+
+            <!-- Card E-mail com Botão Copiar -->
+            <div class="p-5 bg-white border border-borderSubtle rounded-2xl shadow-xs">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-tealSoft text-tealAccent flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-slate-500">E-mail Corporativo</p>
+                  <a href="mailto:jailson@jbcservice.co.br" class="font-display font-bold text-navy hover:text-tealAccent text-base break-all transition-colors">
+                    jailson@jbcservice.co.br
+                  </a>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <a href="mailto:jailson@jbcservice.co.br?subject=Or%C3%A7amento%20-%20JBC%20SERVICE" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-navy hover:bg-tealAccent rounded-xl transition-colors">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  Enviar E-mail
+                </a>
+                <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-navy bg-iceBg hover:bg-tealSoft border border-borderSubtle hover:border-tealAccent/50 rounded-xl transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span id="copy-email-label">Copiar e-mail</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Horário -->
+            <div class="flex items-center gap-4 p-5 bg-white border border-borderSubtle rounded-2xl">
+              <div class="w-12 h-12 rounded-xl bg-navy/5 text-navy flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-500">Horário de Atendimento</p>
+                <p class="font-display font-bold text-navy text-base">Segunda a Sexta, 08h às 18h</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário de Orçamento -->
+          <div class="lg:col-span-7">
+            <div id="contact-form-card" class="bg-white border border-borderSubtle rounded-2xl p-6 sm:p-9 shadow-sm transition-all duration-300">
+              <h3 class="font-display text-xl font-bold text-navy mb-1">Solicite seu orçamento</h3>
+              <p class="text-sm text-slate-500 mb-6">Preencha os dados abaixo e escolha se deseja enviar via WhatsApp ou por E-mail.</p>
+
+              <form id="contact-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="nome" class="block text-sm font-medium text-navy mb-1.5">Nome completo *</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Seu nome" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:border-tealAccent focus:ring-2 focus:ring-tealSoft outline-none transition-all" />
+                  </div>
+                  <div>
+                    <label for="telefone" class="block text-sm font-medium text-navy mb-1.5">WhatsApp / Telefone *</label>
+                    <input type="tel" id="telefone" name="telefone" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:border-tealAccent focus:ring-2 focus:ring-tealSoft outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-navy mb-1.5">E-mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:border-tealAccent focus:ring-2 focus:ring-tealSoft outline-none transition-all" />
+                  </div>
+                  <div>
+                    <label for="necessidade" class="block text-sm font-medium text-navy mb-1.5">Tipo de necessidade *</label>
+                    <select id="necessidade" name="necessidade" required class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 bg-white focus:border-tealAccent focus:ring-2 focus:ring-tealSoft outline-none transition-all">
+                      <option value="">Selecione uma opção</option>
+                      <option value="Abrir empresa">Abrir empresa</option>
+                      <option value="Trocar de contador">Trocar de contador</option>
+                      <option value="Plano a partir de R$ 150">Plano a partir de R$ 150</option>
+                      <option value="Consultoria / Caso complexo">Consultoria / Caso complexo</option>
+                      <option value="Outros">Outros</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="mensagem" class="block text-sm font-medium text-navy mb-1.5">Mensagem breve</label>
+                  <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte um pouco sobre a sua empresa ou necessidade..." class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:border-tealAccent focus:ring-2 focus:ring-tealSoft outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                  Por favor, preencha todos os campos obrigatórios corretamente.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <button type="submit" data-channel="whatsapp" class="submit-channel-btn py-3.5 px-5 text-sm font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl shadow-sm cursor-pointer transition-all duration-200 flex items-center justify-center gap-2">
+                    Enviar via WhatsApp
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  </button>
+                  <button type="submit" data-channel="email" class="submit-channel-btn py-3.5 px-5 text-sm font-semibold text-navy bg-iceBg hover:bg-tealSoft border border-slate-300 hover:border-tealAccent rounded-xl cursor-pointer transition-all duration-200 flex items-center justify-center gap-2">
+                    Enviar por E-mail
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Estado de Sucesso -->
+              <div id="form-success" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-2xl bg-tealSoft text-tealAccent flex items-center justify-center mx-auto mb-4">
+                  <i data-lucide="check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-navy mb-2">Solicitação pronta!</h3>
+                <p class="text-sm text-slate-600 max-w-md mx-auto mb-6">
+                  Seus dados foram preparados com sucesso. Clique em um dos botões abaixo para concluir o envio imediatamente.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-whatsapp hover:brightness-95 rounded-xl transition-all">
+                    Abrir no WhatsApp
+                  </a>
+                  <a id="email-confirm-link" href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-tealAccent hover:bg-tealDark rounded-xl transition-all">
+                    Abrir no E-mail
+                  </a>
+                  <button id="reset-form-btn" type="button" class="w-full sm:w-auto px-4 py-3 text-sm font-semibold text-slate-600 hover:text-navy bg-iceBg border border-borderSubtle rounded-xl transition-colors">
+                    Novo envio
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ (FOOTER) ==================== -->
+  <footer class="bg-navyDark text-orange-100/80 pt-14 pb-9 border-t-4 border-tealAccent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Logo e Descrição -->
+        <div class="md:col-span-5">
+          <button type="button" data-tab-target="inicio" class="inline-flex items-center gap-3.5 mb-4 text-left">
+            <div class="bg-white px-3 py-2 rounded-xl shadow-sm flex items-center justify-center shrink-0">
+              <img
+                src="image_212566.png"
+                alt="JBC SERVICE"
+                class="jbc-brand-img h-11 w-auto object-contain rounded-md"
+                onerror="window.handleJbcImgError && window.handleJbcImgError(this)"
+              />
+              <svg class="jbc-brand-fallback hidden h-10 w-auto" viewBox="0 0 110 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <text x="6" y="29" fill="#1F1214" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24">JBC</text>
+                <path d="M62 28 L76 14 L84 20 L100 6" stroke="#C81E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="8" y="43" fill="#5C474A" font-family="Inter, sans-serif" font-weight="600" font-size="10" letter-spacing="3.5">SERVICE</text>
+              </svg>
+            </div>
+          </button>
+          <p class="text-sm text-zinc-300/90 leading-relaxed max-w-sm">
+            Mais de 15 anos simplificando a contabilidade de empresas de todos os portes — da abertura do CNPJ às demandas fiscais e tributárias mais complexas.
+          </p>
+        </div>
+
+        <!-- Atalhos para Abas -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Navegação</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" data-tab-target="inicio" class="hover:text-[#FCA5A5] transition-colors">Início</button></li>
+            <li><button type="button" data-tab-target="servicos" class="hover:text-[#FCA5A5] transition-colors">Serviços</button></li>
+            <li><button type="button" data-tab-target="planos" class="hover:text-[#FCA5A5] transition-colors">Planos</button></li>
+            <li><button type="button" data-tab-target="depoimentos" class="hover:text-[#FCA5A5] transition-colors">Depoimentos</button></li>
+            <li><button type="button" data-tab-target="faq" class="hover:text-[#FCA5A5] transition-colors">FAQ</button></li>
+            <li><button type="button" data-tab-target="contato" class="hover:text-[#FCA5A5] transition-colors">Contato</button></li>
+          </ul>
+        </div>
+
+        <!-- Contato -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Atendimento</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li>
+              <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JBC%20SERVICE%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20contabilidade." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-whatsapp hover:underline font-semibold">
+                WhatsApp: (11) 9231-3129
+              </a>
+            </li>
+            <li>
+              <a href="mailto:jailson@jbcservice.co.br" class="inline-flex items-center gap-2 text-[#FCA5A5] hover:underline font-medium">
+                E-mail: jailson@jbcservice.co.br
+              </a>
+            </li>
+            <li>Segunda a Sexta, das 08h às 18h</li>
+            <li>Serviços a partir de R$ 150/mês</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 JBC SERVICE. Todos os direitos reservados.</p>
+        <p>Contabilidade completa com precisão e transparência.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+  <div class="fixed bottom-6 right-6 z-50 group flex items-center">
+    <span class="pointer-events-none mr-3 px-3.5 py-2 rounded-xl bg-navyDark text-white text-xs font-semibold shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap border border-white/10">
+      Fale conosco
+    </span>
+    <a href="https://wa.me/551192313129?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JBC%20SERVICE%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20contabilidade." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco no WhatsApp" class="w-14 h-14 rounded-full bg-whatsapp hover:brightness-95 text-white flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ==================== CARREGADOR INTELIGENTE DE IMAGEM (FALLBACK PREVIEW) ==================== -->
+  <div id="logo-loader-widget" class="fixed bottom-6 left-6 z-50 max-w-xs hidden">
+    <div id="logo-loader-panel" class="bg-white border border-borderSubtle rounded-2xl shadow-xl p-4 text-xs text-navy">
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-tealAccent shrink-0"></span>
+          <p class="font-display font-bold text-navy text-xs">Logo local bloqueada no preview</p>
+        </div>
+        <button id="close-logo-panel" type="button" class="text-slate-400 hover:text-navy p-0.5" aria-label="Minimizar aviso">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-slate-500 leading-relaxed mb-3">
+        Selecione <strong>image_212566.png</strong> do seu dispositivo ou cole uma URL pública para aplicar em todo o site.
+      </p>
+      <input type="file" id="jbc-logo-file-input" accept="image/*" class="hidden" />
+      <button id="jbc-upload-logo-btn" type="button" class="w-full py-2 px-3 rounded-xl bg-tealAccent hover:bg-tealDark text-white font-semibold transition-colors flex items-center justify-center gap-1.5 mb-2 cursor-pointer">
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+        Carregar imagem agora (image_212566.png)
+      </button>
+      <div class="flex items-center gap-1.5">
+        <input id="jbc-logo-url-input" type="url" placeholder="Ou cole a URL da imagem..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 focus:border-tealAccent outline-none text-[11px]" />
+        <button id="jbc-apply-url-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-iceBg hover:bg-tealSoft text-navy font-semibold border border-borderSubtle transition-colors cursor-pointer">
+          Aplicar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão discreto para trocar/restaurar logo quando já carregada ou minimizada -->
+  <div id="logo-mini-controls" class="fixed bottom-6 left-6 z-40 hidden flex items-center gap-1.5">
+    <button id="jbc-reopen-loader-btn" type="button" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border border-borderSubtle shadow-md text-[11px] font-semibold text-navy flex items-center gap-1.5 transition-all cursor-pointer">
+      <i data-lucide="image" class="w-3.5 h-3.5 text-tealAccent"></i>
+      Trocar logo
+    </button>
+    <button id="jbc-restore-logo-btn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-white/90 hover:bg-white border border-borderSubtle shadow-md text-[11px] font-semibold text-slate-500 hover:text-tealAccent transition-all cursor-pointer" title="Restaurar padrão">
+      Restaurar
+    </button>
+  </div>
+
+  <!-- ==================== SCRIPTS: ABAS, PARALAXE, FAQ, CONTATO ==================== -->
+  <script>
+    // Handler global para fallback de imagem local bloqueada no preview
+    window.handleJbcImgError = function (imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.classList.add('hidden');
+      const fallback = imgEl.nextElementSibling;
+      if (fallback && fallback.classList.contains('jbc-brand-fallback')) {
+        fallback.classList.remove('hidden');
+      }
+      const widget = document.getElementById('logo-loader-widget');
+      const miniControls = document.getElementById('logo-mini-controls');
+      if (widget && miniControls && miniControls.classList.contains('hidden')) {
+        widget.classList.remove('hidden');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // 0. GERENCIAMENTO DA IMAGEM DA LOGO (LOCALSTORAGE + UPLOAD + URL)
+      const STORAGE_LOGO_KEY = 'jbc_custom_brand_logo_v1';
+      const brandImgs = document.querySelectorAll('.jbc-brand-img');
+      const brandFallbacks = document.querySelectorAll('.jbc-brand-fallback');
+      const logoWidget = document.getElementById('logo-loader-widget');
+      const logoMiniControls = document.getElementById('logo-mini-controls');
+      const fileInput = document.getElementById('jbc-logo-file-input');
+      const uploadBtn = document.getElementById('jbc-upload-logo-btn');
+      const urlInput = document.getElementById('jbc-logo-url-input');
+      const applyUrlBtn = document.getElementById('jbc-apply-url-btn');
+      const closePanelBtn = document.getElementById('close-logo-panel');
+      const reopenLoaderBtn = document.getElementById('jbc-reopen-loader-btn');
+      const restoreLogoBtn = document.getElementById('jbc-restore-logo-btn');
+
+      const applyBrandImage = (src, isCustom = true) => {
+        brandImgs.forEach((img) => {
+          img.dataset.fallbackApplied = 'false';
+          img.src = src;
+          img.classList.remove('hidden');
+        });
+        brandFallbacks.forEach((fb) => fb.classList.add('hidden'));
+        logoWidget.classList.add('hidden');
+        logoMiniControls.classList.remove('hidden');
+        if (isCustom) {
+          restoreLogoBtn.classList.remove('hidden');
+        } else {
+          restoreLogoBtn.classList.add('hidden');
+        }
+      };
+
+      try {
+        const savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+        if (savedLogo) {
+          applyBrandImage(savedLogo, true);
+        }
+      } catch (e) {}
+
+      uploadBtn.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target && ev.target.result;
+          if (typeof dataUrl === 'string') {
+            try {
+              localStorage.setItem(STORAGE_LOGO_KEY, dataUrl);
+            } catch (err) {}
+            applyBrandImage(dataUrl, true);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      applyUrlBtn.addEventListener('click', () => {
+        const url = urlInput.value.trim();
+        if (!url) return;
+        try {
+          localStorage.setItem(STORAGE_LOGO_KEY, url);
+        } catch (err) {}
+        applyBrandImage(url, true);
+        urlInput.value = '';
+      });
+
+      closePanelBtn.addEventListener('click', () => {
+        logoWidget.classList.add('hidden');
+        logoMiniControls.classList.remove('hidden');
+      });
+
+      reopenLoaderBtn.addEventListener('click', () => {
+        logoMiniControls.classList.add('hidden');
+        logoWidget.classList.remove('hidden');
+      });
+
+      restoreLogoBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_LOGO_KEY);
+        } catch (err) {}
+        applyBrandImage('image_212566.png', false);
+      });
+
+      // 1. NAVEGAÇÃO POR ABAS (SPA)
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const mobileTabBtns = document.querySelectorAll('.mobile-tab-btn[data-tab-target]');
+      const tabTriggers = document.querySelectorAll('[data-tab-target]');
+      const quoteServiceBtns = document.querySelectorAll('[data-quote-service]');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const necessidadeSelect = document.getElementById('necessidade');
+      const contactFormCard = document.getElementById('contact-form-card');
+      const nomeInput = document.getElementById('nome');
+
+      const closeMobileMenu = () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      const openTab = (tabId, { focusForm = false } = {}) => {
+        const targetPanel = document.getElementById(`tab-${tabId}`);
+        if (!targetPanel) return;
+
+        tabPanels.forEach((panel) => panel.classList.remove('active'));
+        targetPanel.classList.add('active');
+
+        navTabs.forEach((tab) => {
+          const isMatch = tab.getAttribute('data-tab-target') === tabId;
+          tab.classList.toggle('is-active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+        });
+
+        mobileTabBtns.forEach((btn) => {
+          if (!btn.classList.contains('text-white')) {
+            const isMatch = btn.getAttribute('data-tab-target') === tabId;
+            btn.classList.toggle('bg-tealSoft', isMatch);
+            btn.classList.toggle('text-tealAccent', isMatch);
+            btn.classList.toggle('font-semibold', isMatch);
+          }
+        });
+
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (focusForm && tabId === 'contato') {
+          setTimeout(() => {
+            if (contactFormCard) {
+              contactFormCard.classList.add('ring-2', 'ring-tealAccent/40', 'border-tealAccent');
+              setTimeout(() => {
+                contactFormCard.classList.remove('ring-2', 'ring-tealAccent/40', 'border-tealAccent');
+              }, 1600);
+            }
+            if (nomeInput) {
+              nomeInput.focus({ preventScroll: true });
+            }
+          }, 220);
+        }
+      };
+
+      tabTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const target = trigger.getAttribute('data-tab-target');
+          const shouldFocusForm = trigger.getAttribute('data-focus-form') === 'true';
+          if (target) openTab(target, { focusForm: shouldFocusForm });
+        });
+      });
+
+      // Botões de "Solicitar orçamento" dentro dos cards de Serviço
+      quoteServiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceValue = btn.getAttribute('data-quote-service');
+          if (necessidadeSelect && serviceValue) {
+            necessidadeSelect.value = serviceValue;
+          }
+          openTab('contato', { focusForm: true });
+        });
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconMenu.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      // 2. EFEITO PARALAXE COM A LOGO (SCROLL + MOVIMENTO DO MOUSE)
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      let mouseX = 0;
+      let mouseY = 0;
+      let scrollY = 0;
+
+      const updateParallax = () => {
+        parallaxLayers.forEach((layer) => {
+          const speedX = parseFloat(layer.getAttribute('data-speed-x') || '0');
+          const speedY = parseFloat(layer.getAttribute('data-speed-y') || '0');
+          const scrollSpeed = parseFloat(layer.getAttribute('data-scroll-speed') || '0');
+
+          const offsetX = mouseX * speedX;
+          const offsetY = mouseY * speedY + scrollY * scrollSpeed;
+
+          layer.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+        });
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY || window.pageYOffset;
+        requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      // 3. ACORDEÃO FAQ
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach((other) => other.setAttribute('data-open', 'false'));
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      // 4. COPIAR E-MAIL (compatível com iFrames)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+
+      copyEmailBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = 'jailson@jbcservice.co.br';
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyEmailLabel.textContent = 'Copiado!';
+          setTimeout(() => {
+            copyEmailLabel.textContent = 'Copiar e-mail';
+          }, 2200);
+        } catch (err) {
+          copyEmailLabel.textContent = 'jailson@jbcservice.co.br';
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // 5. FORMULÁRIO DE CONTATO (WHATSAPP + E-MAIL)
+      const form = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const whatsappConfirmLink = document.getElementById('whatsapp-confirm-link');
+      const emailConfirmLink = document.getElementById('email-confirm-link');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      let selectedChannel = 'whatsapp';
+
+      document.querySelectorAll('.submit-channel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedChannel = btn.getAttribute('data-channel') || 'whatsapp';
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const telefone = document.getElementById('telefone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const necessidade = document.getElementById('necessidade').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!nome || !telefone || !emailValid || !necessidade) {
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        formError.classList.add('hidden');
+
+        const corpoTexto =
+          `Olá, JBC SERVICE! Meu nome é ${nome}.\n` +
+          `Necessidade: ${necessidade}\n` +
+          `Telefone/WhatsApp: ${telefone}\n` +
+          `E-mail: ${email}` +
+          (mensagem ? `\nMensagem: ${mensagem}` : '');
+
+        const whatsUrl = `https://wa.me/551192313129?text=${encodeURIComponent(corpoTexto)}`;
+        const mailtoUrl = `mailto:jailson@jbcservice.co.br?subject=${encodeURIComponent(`Orçamento JBC SERVICE - ${necessidade}`)}&body=${encodeURIComponent(corpoTexto)}`;
+
+        whatsappConfirmLink.href = whatsUrl;
+        emailConfirmLink.href = mailtoUrl;
+
+        form.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+
+        if (selectedChannel === 'email') {
+          window.location.href = mailtoUrl;
+        } else {
+          window.open(whatsUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        formSuccess.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
